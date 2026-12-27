@@ -89,6 +89,11 @@ main.py                    # 协调器：NTP 同步 → 平台初始化 → 并�
 
 ## 配置说明
 
+首次使用时，将 `config.yaml.example` 复制为本地 `config.yaml`，再填写需要的字段。请勿在模板、源码、文档、日志或截图中保存真实令牌、手机号、姓名或设备号。
+
+`config.yaml` 已被 Git 忽略。提交前检查 `git status` 并运行 `python -m pytest -q`。如果凭据曾被提交，请立即在对应平台撤销所有受影响的会话和刷新令牌，再申请新凭据。
+
+
 每个平台独立配置段，互不干扰：
 
 ```yaml
@@ -97,8 +102,8 @@ notification:
   serverchan_key: ''  # ServerChan key
 
 maoyan:
-  device_id: ''   # ADB 设备号
-  viewer_name: '张三'              # 观演人姓名（用于 UI 匹配）
+  device_id: ''                   # ADB 设备号
+  viewer_name: ''                  # 观演人姓名（用于 UI 匹配）
   sale_time: '2026-03-01 10:00:00' # 开售时间
   concert_name: 演唱会名称
   price: 1280                      # 目标票价
@@ -118,7 +123,7 @@ damai:
 piaoxingqiu:
   access_token: ''                 # 通过 pxq_login.py 获取
   refresh_token: ''
-  phone: '13800138000'
+  phone: ''
   sale_time: '2026-03-01 12:00:00'
   concert_name: 演唱会名称
   price: 380
@@ -203,9 +208,9 @@ python tools/taobao_checkout.py
 4. 检测到订单页 → 自动点击「立即支付」`(918, 2743)` → 振动提醒
 5. 未检测到则持续补射最多 12 秒
 
-**硬编码配置（脚本顶部修改）：**
+设备号通过本机环境变量 `TAOBAO_DEVICE_ID` 指定。未设置时脚本会退出。其余参数在脚本顶部修改。
 ```python
-DEVICE   = ""     # ADB 设备号
+DEVICE = os.environ.get("TAOBAO_DEVICE_ID", "").strip()
 CX, CY   = 1655, 2628            # 结算按钮坐标
 PAY_X, PAY_Y = 918, 2743         # 立即支付按钮坐标
 DAILY_TIMES = ["14:00:00", "20:00:00"]  # 每日定时

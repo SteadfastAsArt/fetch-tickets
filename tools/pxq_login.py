@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """票星球 SMS 登录工具 — 获取 Token 并写入 config.yaml"""
 import os
+from getpass import getpass
 import requests
 import yaml
 import sys
@@ -38,8 +39,6 @@ def send_sms(phone: str) -> bool:
         headers=HEADERS,
     )
     data1 = resp1.json()
-    print(f"[debug] generate_photo_code 响应: statusCode={data1.get('statusCode')}, "
-          f"comments={data1.get('comments', '')}")
 
     if data1.get("statusCode") != 200 or not data1.get("data"):
         print("获取图形验证码失败")
@@ -82,7 +81,7 @@ def send_sms(phone: str) -> bool:
     )
     data2 = resp2.json()
     if data2.get("statusCode") != 200:
-        print(f"发送失败: {data2.get('comments', '未知错误')}")
+        print("发送失败，请检查输入或稍后重试")
     return data2.get("statusCode") == 200
 
 
@@ -99,7 +98,7 @@ def login(phone: str, code: str) -> dict:
     result = resp.json()
     if result.get("statusCode") == 200 and result.get("data"):
         return result["data"]
-    print(f"登录失败: {result.get('comments', 'unknown error')}")
+    print("登录失败，请检查输入或稍后重试")
     sys.exit(1)
 
 
@@ -115,16 +114,16 @@ def update_config(phone: str, tokens: dict):
 
 
 def main():
-    phone = input("请输入手机号: ").strip()
-    print(f"正在向 {phone} 发送验证码...")
+    phone = getpass("请输入手机号: ").strip()
+    print("正在发送验证码...")
     if send_sms(phone):
         print("验证码已发送！")
     else:
         print("发送失败，请稍后重试")
         sys.exit(1)
-    code = input("请输入验证码: ").strip()
+    code = getpass("请输入验证码: ").strip()
     tokens = login(phone, code)
-    print(f"登录成功！accessToken: {tokens['accessToken'][:20]}...")
+    print("登录成功！")
     update_config(phone, tokens)
 
 

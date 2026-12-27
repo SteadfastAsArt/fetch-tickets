@@ -1380,7 +1380,7 @@ def update_config(phone: str, tokens: dict):
 
 def main():
     phone = input("请输入手机号: ").strip()
-    print(f"正在向 {phone} 发送验证码...")
+    print("正在发送验证码...")
 
     if send_sms(phone):
         print("验证码已发送！")
@@ -1390,7 +1390,7 @@ def main():
 
     code = input("请输入验证码: ").strip()
     tokens = login(phone, code)
-    print(f"登录成功！accessToken: {tokens['accessToken'][:20]}...")
+    print("登录成功！")
 
     update_config(phone, tokens)
 

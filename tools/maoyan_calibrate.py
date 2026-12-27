@@ -51,9 +51,7 @@ async def main():
         print("错误: config.yaml 中未设置 maoyan.device_id")
         return
 
-    print(f"设备: {device_id}")
     print(f"目标价格: ¥{price}")
-    print(f"观演人: {viewer}")
     print()
 
     output = await adb_shell(device_id, "wm size")
@@ -65,9 +63,7 @@ async def main():
     print("正在扫描屏幕元素...")
     elements = await dump_and_parse(device_id)
 
-    print(f"找到 {len(elements)} 个文本元素:\n")
-    for i, el in enumerate(elements):
-        print(f"  [{i:2d}] ({el['x']:4d}, {el['y']:4d})  {el['text']}")
+    print(f"找到 {len(elements)} 个文本元素")
 
     print("\n--- 自动匹配结果 ---")
     result = {}
@@ -79,7 +75,7 @@ async def main():
 
         if viewer and viewer in el["text"] and "viewer_btn" not in result:
             result["viewer_btn"] = [el["x"], el["y"]]
-            print(f"  观演人 {viewer}: ({el['x']}, {el['y']})")
+            print(f"  观演人按钮: ({el['x']}, {el['y']})")
 
         if el["text"] in ("提交订单", "确认购买") and "submit_btn" not in result:
             result["submit_btn"] = [el["x"], el["y"]]

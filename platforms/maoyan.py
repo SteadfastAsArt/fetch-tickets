@@ -91,7 +91,7 @@ class MaoyanController(PlatformGrabber):
 
         if viewer and viewer in found:
             self.viewer_pos = found[viewer]
-            logger.info(f"观演人 [{viewer}]: {self.viewer_pos}")
+            logger.info(f"观演人按钮: {self.viewer_pos}")
 
     async def _grab_loop_blind(self) -> dict:
         """盲点模式：零 UI dump，纯坐标点击，Phase 2+3 总耗时 ~200ms。"""

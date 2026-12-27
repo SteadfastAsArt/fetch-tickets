@@ -14,8 +14,8 @@ async def send_bark(key: str, title: str, body: str) -> None:
             async with session.get(url) as resp:
                 if resp.status == 200:
                     logger.info("Bark notification sent")
-    except Exception as e:
-        logger.warning(f"Bark notification failed: {e}")
+    except Exception:
+        logger.warning("Bark notification failed")
 
 
 async def send_serverchan(key: str, title: str, body: str) -> None:
@@ -27,8 +27,8 @@ async def send_serverchan(key: str, title: str, body: str) -> None:
             async with session.post(url, data={"title": title, "desp": body}) as resp:
                 if resp.status == 200:
                     logger.info("ServerChan notification sent")
-    except Exception as e:
-        logger.warning(f"ServerChan notification failed: {e}")
+    except Exception:
+        logger.warning("ServerChan notification failed")
 
 
 async def notify(config: dict, title: str, body: str) -> None:
